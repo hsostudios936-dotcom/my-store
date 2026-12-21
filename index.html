@@ -3,774 +3,774 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>BOBTIX Store | بطاقات PlayStation</title>
+  <title>BOBTIX SHOP | متجر بطاقات الشحن</title>
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #050a18;
-      --card: #0c1630;
-      --card-border: #1b2f5c;
-      --ps-blue: #0070d1;
-      --ps-glow: #00a8ff;
-      --text: #f1f5f9;
+      --bg: #040814;
+      --surface: rgba(12, 22, 48, 0.92);
+      --surface-2: rgba(20, 36, 76, 0.88);
+      --border: rgba(56, 189, 248, 0.22);
+      --accent: #0ea5e9;
+      --accent-2: #6366f1;
+      --glow: #38bdf8;
+      --text: #f8fafc;
       --muted: #94a3b8;
-      --success: #10b981;
-      --danger: #ef4444;
+      --ok: #10b981;
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: 'Cairo', sans-serif;
-      -webkit-tap-highlight-color: transparent;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: "Cairo", sans-serif; -webkit-tap-highlight-color: transparent; }
 
     body {
-      background: radial-gradient(circle at top, #0b1e48 0%, var(--bg) 55%);
+      background:
+        radial-gradient(circle at 12% 8%, rgba(14, 165, 233, 0.26), transparent 42%),
+        radial-gradient(circle at 88% 18%, rgba(99, 102, 241, 0.22), transparent 45%),
+        var(--bg);
       color: var(--text);
       min-height: 100vh;
-      padding-bottom: 95px;
+      padding-bottom: 44px;
     }
 
-    /* Header */
-    .header {
-      position: sticky;
-      top: 0;
-      z-index: 40;
-      background: rgba(5, 10, 24, 0.88);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--card-border);
-      padding: 14px 16px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
+    .topbar {
+      position: sticky; top: 0; z-index: 40;
+      background: rgba(4, 8, 20, 0.9); backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 14px; display: flex; align-items: center; justify-content: space-between;
     }
 
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
+    .brand { display: flex; align-items: center; gap: 10px; cursor: pointer; user-select: none; }
+    .logo {
+      width: 40px; height: 40px; border-radius: 14px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      display: grid; place-items: center; font-size: 20px;
+      box-shadow: 0 0 22px rgba(56, 189, 248, 0.45);
+    }
+    .brand h1 { font-size: 16px; font-weight: 900; line-height: 1.1; }
+    .brand small { font-size: 11px; color: var(--glow); font-weight: 700; }
+
+    .btn-cart {
+      border: 1px solid var(--border); background: var(--surface-2); color: var(--text);
+      border-radius: 13px; padding: 8px 12px; font-size: 13px; font-weight: 800;
+      cursor: pointer; display: flex; align-items: center; gap: 6px;
+    }
+    .badge { background: linear-gradient(135deg, var(--glow), #a5f3fc); color: #041024; font-size: 11px; font-weight: 900; padding: 1px 7px; border-radius: 99px; }
+
+    .trust-strip { display: flex; gap: 6px; overflow-x: auto; padding: 10px 14px 2px; scrollbar-width: none; }
+    .trust-strip::-webkit-scrollbar { display: none; }
+    .trust-chip {
+      flex-shrink: 0; font-size: 11px; font-weight: 800; color: #e0f2fe;
+      background: rgba(14, 165, 233, 0.12); border: 1px solid rgba(56, 189, 248, 0.25);
+      border-radius: 99px; padding: 4px 10px;
     }
 
-    .brand-icon {
-      width: 38px;
-      height: 38px;
-      border-radius: 10px;
-      background: linear-gradient(135deg, var(--ps-blue), #003a8c);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 20px;
-      box-shadow: 0 0 15px rgba(0, 112, 209, 0.5);
+    .stepper { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; padding: 10px 14px 4px; }
+    .step-pill {
+      text-align: center; padding: 7px 4px; border-radius: 12px; font-size: 11px; font-weight: 800;
+      background: var(--surface); border: 1px solid var(--border); color: var(--muted); cursor: pointer;
+    }
+    .step-pill.active {
+      background: linear-gradient(135deg, rgba(14, 165, 233, 0.32), rgba(99, 102, 241, 0.28));
+      border-color: var(--glow); color: #fff;
     }
 
-    .brand h1 {
-      font-size: 18px;
-      font-weight: 900;
-      letter-spacing: 0.5px;
-    }
+    .page { display: none; padding: 12px 14px; animation: popIn 0.2s ease; }
+    .page.active { display: block; }
+    @keyframes popIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
 
-    .brand span {
-      display: block;
-      font-size: 11px;
-      color: var(--ps-glow);
-      font-weight: 600;
-    }
+    .page-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; gap: 8px; }
+    .page-title { font-size: 18px; font-weight: 900; }
+    .btn-back { background: var(--surface-2); border: 1px solid var(--border); color: var(--text); border-radius: 12px; padding: 7px 12px; font-size: 12px; font-weight: 800; cursor: pointer; }
 
-    .cart-btn {
-      background: var(--card);
-      border: 1px solid var(--ps-blue);
-      color: var(--text);
-      padding: 8px 14px;
-      border-radius: 12px;
-      font-size: 14px;
-      font-weight: 700;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      gap: 8px;
+    .search-box {
+      width: 100%; background: rgba(12, 22, 48, 0.92); border: 1px solid var(--border);
+      color: var(--text); border-radius: 14px; padding: 10px 12px; font-size: 13px;
+      outline: none; margin-bottom: 10px;
+    }
+    .search-box:focus { border-color: var(--glow); }
+
+    .quick-packs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; }
+    .quick-btn {
+      background: linear-gradient(145deg, rgba(16, 185, 129, 0.16), rgba(14, 165, 233, 0.14));
+      border: 1px solid rgba(16, 185, 129, 0.4); border-radius: 14px;
+      padding: 9px 8px; color: #fff; cursor: pointer; text-align: center;
+      display: flex; flex-direction: column; gap: 2px;
+    }
+    .quick-btn strong { font-size: 12px; font-weight: 900; direction: ltr; }
+    .quick-btn span { font-size: 10px; color: #6ee7b7; font-weight: 800; }
+
+    .countries-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    @media (max-width: 360px) { .countries-grid { grid-template-columns: repeat(2, 1fr); } }
+
+    .country-card {
+      position: relative; overflow: hidden;
+      background: linear-gradient(155deg, rgba(24, 44, 92, 0.9), rgba(9, 17, 38, 0.95));
+      border: 1px solid var(--border); border-radius: 18px; padding: 15px 10px;
+      text-align: center; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 5px;
+      transition: 0.16s ease;
+    }
+    .country-card:hover { border-color: var(--glow); transform: translateY(-2px); }
+    .hot-ribbon {
+      position: absolute; top: 7px; inset-inline-start: 7px;
+      background: linear-gradient(135deg, #f97316, #ef4444); color: #fff;
+      font-size: 8px; font-weight: 900; padding: 2px 6px; border-radius: 99px;
+    }
+    .country-flag { font-size: 28px; line-height: 1; }
+    .country-name { font-size: 12px; font-weight: 900; }
+    .country-meta { display: flex; gap: 4px; flex-wrap: wrap; justify-content: center; }
+    .country-curr { font-size: 10px; font-weight: 800; color: #e0f2fe; background: rgba(14, 165, 233, 0.18); border: 1px solid rgba(56, 189, 248, 0.35); padding: 1px 7px; border-radius: 99px; direction: ltr; }
+    .stock-tag { font-size: 9px; font-weight: 800; padding: 1px 6px; border-radius: 99px; background: rgba(16, 185, 129, 0.16); color: #6ee7b7; }
+    .stock-tag.req { background: rgba(245, 158, 11, 0.16); color: #fcd34d; }
+
+    .card-box { background: var(--surface); border: 1px solid var(--border); border-radius: 20px; padding: 14px; box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35); }
+
+    .live-counter-box { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px; }
+    .live-stat {
+      background: linear-gradient(145deg, rgba(14, 165, 233, 0.16), rgba(99, 102, 241, 0.12));
+      border: 1px solid rgba(56, 189, 248, 0.35); border-radius: 14px; padding: 10px 12px;
+      display: flex; flex-direction: column; gap: 2px;
+    }
+    .live-stat span { font-size: 10px; color: var(--muted); font-weight: 800; }
+    .live-stat strong { font-size: 15px; font-weight: 900; color: #e0f2fe; direction: ltr; text-align: right; }
+
+    .hint-bar {
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
+      background: rgba(6, 12, 28, 0.78); border: 1px solid var(--border);
+      border-radius: 12px; padding: 8px 11px; margin-bottom: 12px; font-size: 11px; color: var(--muted);
+    }
+    .clear-sel-btn { background: rgba(239, 68, 68, 0.18); color: #fca5a5; border: none; border-radius: 8px; padding: 4px 9px; font-size: 11px; font-weight: 800; cursor: pointer; }
+
+    .denoms { display: grid; grid-template-columns: repeat(4, 1fr); gap: 9px; margin-bottom: 14px; }
+    @media (max-width: 420px) { .denoms { grid-template-columns: repeat(3, 1fr); } }
+
+    .denom {
       position: relative;
+      background: linear-gradient(160deg, rgba(22, 38, 78, 0.9), rgba(10, 18, 40, 0.95));
+      border: 1.5px solid var(--border); border-radius: 14px; padding: 12px 6px 8px;
+      text-align: center; cursor: pointer; transition: 0.15s ease;
     }
-
-    .cart-badge {
-      background: var(--ps-glow);
-      color: #000;
-      font-size: 12px;
-      font-weight: 900;
-      min-width: 20px;
-      height: 20px;
-      border-radius: 99px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 0 5px;
+    .denom.selected {
+      border-color: var(--glow);
+      background: linear-gradient(160deg, rgba(14, 165, 233, 0.34), rgba(99, 102, 241, 0.25));
+      box-shadow: 0 0 16px rgba(56, 189, 248, 0.3);
     }
+    .denom strong { display: block; font-size: 14px; font-weight: 900; direction: ltr; margin-bottom: 6px; }
 
-    /* Banner */
-    .banner {
-      margin: 16px;
-      padding: 20px 18px;
-      border-radius: 18px;
-      background: linear-gradient(135deg, #003087 0%, #0070d1 55%, #06183d 100%);
-      border: 1px solid rgba(0, 168, 255, 0.35);
-      box-shadow: 0 10px 30px rgba(0, 112, 209, 0.25);
+    .qty-ctrl { display: flex; align-items: center; justify-content: center; gap: 6px; direction: ltr; }
+    .qty-btn {
+      width: 24px; height: 24px; border-radius: 8px;
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      background: rgba(4, 8, 20, 0.75); color: #fff;
+      font-size: 14px; font-weight: 900; cursor: pointer; line-height: 1;
     }
+    .qty-num { min-width: 18px; font-size: 12px; font-weight: 900; color: #e0f2fe; }
 
-    .banner h2 {
-      font-size: 20px;
-      font-weight: 900;
-      margin-bottom: 4px;
+    .pay-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 12px; }
+    .pay-card {
+      position: relative; text-align: right;
+      background: linear-gradient(160deg, rgba(20, 35, 74, 0.92), rgba(8, 15, 34, 0.96));
+      border: 1.5px solid var(--border); border-radius: 18px; padding: 14px 12px; cursor: pointer;
+      display: flex; flex-direction: column; gap: 4px; overflow: hidden;
     }
+    .pay-card::after { content: ""; position: absolute; inset-inline-start: 0; top: 0; bottom: 0; width: 4px; background: var(--brand-color, var(--glow)); }
+    .pay-card.active { border-color: var(--ok); background: linear-gradient(160deg, rgba(16, 185, 129, 0.2), rgba(8, 26, 36, 0.96)); }
+    .pay-top { display: flex; align-items: center; justify-content: space-between; }
+    .pay-icon { font-size: 22px; line-height: 1; }
+    .pay-check { width: 20px; height: 20px; border-radius: 50%; display: grid; place-items: center; font-size: 11px; font-weight: 900; background: rgba(255,255,255,0.08); color: transparent; }
+    .pay-card.active .pay-check { background: var(--ok); color: #03150d; }
+    .pay-name { font-size: 14px; font-weight: 900; }
+    .pay-sub { font-size: 11px; color: var(--muted); font-weight: 700; }
 
-    .banner p {
-      font-size: 13px;
-      color: #e2e8f0;
-      opacity: 0.92;
+    .pay-box { background: rgba(6, 12, 28, 0.92); border: 1px solid var(--border); border-radius: 14px; padding: 12px; margin-bottom: 12px; }
+    .pay-box-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 6px; font-size: 13px; font-weight: 800; }
+    .copy-btn { background: var(--surface-2); border: 1px solid var(--border); color: var(--glow); border-radius: 9px; padding: 4px 10px; font-size: 11px; font-weight: 800; cursor: pointer; }
+    .pay-note { font-size: 12px; color: #cbd5e1; line-height: 1.65; }
+
+    .field { margin-bottom: 10px; }
+    .field label { display: block; font-size: 12px; color: var(--muted); font-weight: 700; margin-bottom: 4px; }
+    .input { width: 100%; background: rgba(6, 12, 28, 0.9); border: 1px solid var(--border); color: var(--text); border-radius: 12px; padding: 11px 12px; font-size: 14px; outline: none; }
+    .input:focus { border-color: var(--glow); }
+
+    .cart-list { display: flex; flex-direction: column; gap: 10px; margin-bottom: 14px; }
+    .ticket-card {
+      position: relative; display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 12px 14px; border-radius: 16px;
+      background: linear-gradient(135deg, rgba(14, 165, 233, 0.16), rgba(99, 102, 241, 0.12)), rgba(8, 16, 36, 0.95);
+      border: 1px solid rgba(56, 189, 248, 0.35); overflow: hidden;
     }
-
-    /* Tabs */
-    .tabs {
-      display: flex;
-      gap: 8px;
-      overflow-x: auto;
-      padding: 0 16px 14px;
-      scrollbar-width: none;
+    .ticket-card::before { content: ""; position: absolute; inset-inline-start: 0; top: 0; bottom: 0; width: 5px; background: linear-gradient(180deg, var(--glow), var(--accent-2)); }
+    .ticket-left { display: flex; align-items: center; gap: 10px; }
+    .ticket-chip {
+      width: 36px; height: 36px; border-radius: 11px;
+      background: rgba(56, 189, 248, 0.15); border: 1px solid rgba(56, 189, 248, 0.35);
+      display: grid; place-items: center; font-size: 17px; flex-shrink: 0;
     }
-    .tabs::-webkit-scrollbar { display: none; }
+    .ticket-title { font-size: 13px; font-weight: 900; color: #f8fafc; }
+    .ticket-sub { font-size: 11px; color: #7dd3fc; font-weight: 700; margin-top: 2px; }
+    .ticket-right { display: flex; align-items: center; gap: 6px; direction: ltr; }
+    .t-qty-btn { width: 26px; height: 26px; border-radius: 8px; border: 1px solid rgba(56, 189, 248, 0.4); background: rgba(4, 8, 20, 0.8); color: #fff; font-size: 14px; font-weight: 900; cursor: pointer; }
+    .t-qty-num { min-width: 20px; text-align: center; font-size: 12px; font-weight: 900; color: #e0f2fe; }
+    .del-btn { background: rgba(239, 68, 68, 0.2); color: #fca5a5; border: none; border-radius: 9px; padding: 6px 9px; font-size: 11px; font-weight: 800; cursor: pointer; }
 
-    .tab {
-      background: var(--card);
-      border: 1px solid var(--card-border);
-      color: var(--muted);
-      padding: 8px 16px;
-      border-radius: 99px;
-      font-size: 13px;
-      font-weight: 700;
-      white-space: nowrap;
-      cursor: pointer;
-      transition: 0.2s;
+    .row-actions { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+    .total-bar { display: flex; justify-content: space-between; align-items: center; padding: 12px 0; border-top: 1px solid var(--border); font-size: 15px; font-weight: 900; }
+    .assurance { font-size: 11px; color: #6ee7b7; font-weight: 700; text-align: center; margin-bottom: 10px; }
+
+    .btn-main {
+      width: 100%; border: none; border-radius: 14px; padding: 13px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #fff; font-size: 14px; font-weight: 900; cursor: pointer;
+      box-shadow: 0 8px 24px rgba(14, 165, 233, 0.35); margin-bottom: 8px;
     }
+    .btn-main:disabled { opacity: 0.6; cursor: not-allowed; }
 
-    .tab.active {
-      background: var(--ps-blue);
-      border-color: var(--ps-glow);
-      color: #fff;
-      box-shadow: 0 0 12px rgba(0, 112, 209, 0.45);
-    }
-
-    /* Grid */
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 12px;
-      padding: 0 16px;
-    }
-
-    .card {
-      background: var(--card);
-      border: 1px solid var(--card-border);
-      border-radius: 16px;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      transition: transform 0.15s, border-color 0.2s;
-      cursor: pointer;
-    }
-
-    .card:active { transform: scale(0.97); }
-    .card:hover { border-color: var(--ps-glow); }
-
-    .card-art {
-      height: 110px;
-      padding: 12px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      position: relative;
-      background: linear-gradient(135deg, #003087, #0070d1);
-    }
-
-    .art-uae { background: linear-gradient(135deg, #065f46, #0070d1); }
-    .art-tr { background: linear-gradient(135deg, #991b1b, #1d4ed8); }
-    .art-in { background: linear-gradient(135deg, #b45309, #0070d1); }
-
-    .art-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-
-    .flag { font-size: 22px; }
-    .curr {
-      background: rgba(0,0,0,0.4);
-      padding: 2px 8px;
-      border-radius: 8px;
-      font-size: 11px;
-      font-weight: 700;
-    }
-
-    .art-title {
-      font-size: 13px;
-      font-weight: 900;
-      letter-spacing: 1px;
-      opacity: 0.95;
-      text-align: left;
-      direction: ltr;
-    }
-
-    .card-body {
-      padding: 12px;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-
-    .card-name {
-      font-size: 14px;
-      font-weight: 800;
-    }
-
-    .card-price {
-      font-size: 12px;
-      color: var(--ps-glow);
-      font-weight: 700;
-    }
-
-    /* Modals */
-    .modal-overlay {
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.78);
-      backdrop-filter: blur(5px);
-      z-index: 100;
-      display: none;
-      align-items: flex-end;
-      justify-content: center;
-    }
-
-    .modal-overlay.open { display: flex; }
-
-    .modal {
-      background: #0a142c;
-      border-top: 1px solid var(--ps-blue);
-      border-radius: 24px 24px 0 0;
-      width: 100%;
-      max-width: 520px;
-      max-height: 88vh;
-      overflow-y: auto;
-      padding: 20px 18px 28px;
-      animation: slideUp 0.25s ease;
-    }
-
-    @keyframes slideUp {
-      from { transform: translateY(100%); }
-      to { transform: translateY(0); }
-    }
-
-    .modal-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 16px;
-    }
-
-    .modal-header h3 { font-size: 18px; font-weight: 900; }
-
-    .close-btn {
-      background: #172546;
-      border: none;
-      color: #fff;
-      width: 32px;
-      height: 32px;
-      border-radius: 50%;
-      font-size: 16px;
-      cursor: pointer;
-    }
-
-    .variants-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 10px;
-      margin-bottom: 18px;
-    }
-
-    .variant-btn {
-      background: var(--card);
-      border: 1.5px solid var(--card-border);
-      color: var(--text);
-      padding: 12px;
-      border-radius: 14px;
-      cursor: pointer;
-      text-align: center;
-    }
-
-    .variant-btn.selected {
-      border-color: var(--ps-glow);
-      background: rgba(0, 112, 209, 0.22);
-    }
-
-    .variant-val { font-size: 16px; font-weight: 900; direction: ltr; display: block; }
-    .variant-mad { font-size: 12px; color: var(--ps-glow); font-weight: 700; }
-
-    .btn-primary {
-      width: 100%;
-      background: linear-gradient(135deg, var(--ps-blue), #0051a8);
-      border: none;
-      color: #fff;
-      padding: 14px;
-      border-radius: 14px;
-      font-size: 15px;
-      font-weight: 800;
-      cursor: pointer;
-      box-shadow: 0 6px 18px rgba(0, 112, 209, 0.4);
-    }
-
-    .btn-primary:disabled { opacity: 0.6; cursor: not-allowed; }
-
-    /* Cart & Bank Selection */
-    .cart-item {
-      background: var(--card);
-      border: 1px solid var(--card-border);
-      border-radius: 12px;
-      padding: 12px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 8px;
-    }
-
-    .remove-btn {
-      background: rgba(239, 68, 68, 0.18);
-      color: #f87171;
-      border: none;
-      padding: 6px 10px;
-      border-radius: 8px;
-      font-size: 12px;
-      cursor: pointer;
-    }
-
-    .section-label {
-      font-size: 14px;
-      font-weight: 800;
-      margin: 16px 0 10px;
-      color: #cbd5e1;
-    }
-
-    .bank-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 8px;
-      margin-bottom: 12px;
-    }
-
-    .bank-card {
-      background: var(--card);
-      border: 1.5px solid var(--card-border);
-      border-radius: 12px;
-      padding: 10px;
-      cursor: pointer;
-      text-align: center;
-      transition: 0.2s;
-    }
-
-    .bank-card.selected {
-      border-color: var(--success);
-      background: rgba(16, 185, 129, 0.12);
-    }
-
-    .bank-name { font-size: 13px; font-weight: 800; }
-    .bank-sub { font-size: 11px; color: var(--muted); }
-
-    .bank-info-box {
-      background: #060d1f;
-      border: 1px dashed var(--ps-glow);
-      border-radius: 12px;
-      padding: 12px;
-      font-size: 13px;
-      margin-bottom: 14px;
-      line-height: 1.7;
-    }
-
-    .input-field {
-      width: 100%;
-      background: var(--card);
-      border: 1px solid var(--card-border);
-      color: #fff;
-      padding: 12px;
-      border-radius: 12px;
-      font-size: 14px;
-      margin-bottom: 10px;
-      outline: none;
-    }
-
-    .input-field:focus { border-color: var(--ps-glow); }
-
-    .total-row {
-      display: flex;
-      justify-content: space-between;
-      font-size: 17px;
-      font-weight: 900;
-      margin: 14px 0;
-      padding-top: 10px;
-      border-top: 1px solid var(--card-border);
-    }
+    .modal-bg { position: fixed; inset: 0; background: rgba(0,0,0,0.78); display: none; align-items: center; justify-content: center; padding: 16px; z-index: 150; }
+    .modal-bg.open { display: flex; }
+    .modal-card { width: 100%; max-width: 420px; background: #0b1630; border: 1px solid var(--glow); border-radius: 20px; padding: 16px; }
 
     .toast {
-      position: fixed;
-      top: 18px;
-      left: 50%;
-      transform: translateX(-50%);
-      background: #0f172a;
-      border: 1px solid var(--ps-glow);
-      color: #fff;
-      padding: 12px 18px;
-      border-radius: 12px;
-      font-size: 13px;
-      font-weight: 700;
-      z-index: 200;
-      display: none;
-      max-width: 92%;
-      text-align: center;
-      box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+      position: fixed; top: 14px; left: 50%; transform: translateX(-50%);
+      background: #09152e; border: 1px solid var(--glow); color: #fff;
+      padding: 10px 16px; border-radius: 13px; font-size: 12px; font-weight: 800;
+      z-index: 200; display: none; max-width: 92%; text-align: center;
     }
   </style>
 </head>
 <body>
-
   <div class="toast" id="toast"></div>
 
-  <!-- Header -->
-  <header class="header">
-    <div class="brand">
-      <div class="brand-icon">🎮</div>
+  <header class="topbar">
+    <div class="brand" onclick="handleSecretTap()">
+      <div class="logo">🎮</div>
       <div>
         <h1>BOBTIX SHOP</h1>
-        <span>بطاقات PlayStation الأصلية</span>
+        <small>بطاقات شحن رقمية</small>
       </div>
     </div>
-    <button class="cart-btn" onclick="openCart()">
-      🛒 السلة
-      <span class="cart-badge" id="cart-count">0</span>
-    </button>
+    <button class="btn-cart" onclick="goPage(4)">🛒 <span class="badge" id="cart-count">0</span></button>
   </header>
 
-  <!-- Banner -->
-  <div class="banner">
-    <h2>شحن PlayStation الفوري ⚡</h2>
-    <p>اختر الريجون والقيمة، ثم اختر البنك ديالك وأكد الطلب فـ ثواني.</p>
+  <div class="trust-strip">
+    <span class="trust-chip">⚡ تسليم فوري</span>
+    <span class="trust-chip">🛡️ أكواد أصلية 100%</span>
+    <span class="trust-chip">💳 بنوك المغرب + كريبتو</span>
   </div>
 
-  <!-- Tabs -->
-  <div class="tabs" id="tabs">
-    <div class="tab active" onclick="filterRegion('all', this)">الكل</div>
-    <div class="tab" onclick="filterRegion('usa', this)">🇺🇸 أمريكي</div>
-    <div class="tab" onclick="filterRegion('uae', this)">🇦🇪 إماراتي</div>
-    <div class="tab" onclick="filterRegion('tr', this)">🇹🇷 تركي</div>
-    <div class="tab" onclick="filterRegion('in', this)">🇮🇳 هندي</div>
-  </div>
+  <nav class="stepper">
+    <div class="step-pill active" id="pill-1" onclick="goPage(1)">1. الدول</div>
+    <div class="step-pill" id="pill-2" onclick="goPage(2)">2. الباقات</div>
+    <div class="step-pill" id="pill-3" onclick="goPage(3)">3. البنك</div>
+    <div class="step-pill" id="pill-4" onclick="goPage(4)">4. المعلومات</div>
+  </nav>
 
-  <!-- Products -->
-  <div class="grid" id="products-grid"></div>
-
-  <!-- Product Modal -->
-  <div class="modal-overlay" id="product-modal">
-    <div class="modal">
-      <div class="modal-header">
-        <h3 id="pm-title">بطاقة PlayStation</h3>
-        <button class="close-btn" onclick="closeModal('product-modal')">✕</button>
-      </div>
-      <div class="variants-grid" id="pm-variants"></div>
-      <button class="btn-primary" onclick="addToCart()">➕ أضف إلى السلة</button>
+  <!-- صفحة 1: الدول -->
+  <section class="page active" id="page-1">
+    <div class="page-head"><div class="page-title">🌍 اختيارات سريعة</div></div>
+    <div class="quick-packs">
+      <button class="quick-btn" onclick="quickAdd('us', 10)">
+        <strong>🇺🇸 10 USD</strong>
+        <span>إضافة فورية</span>
+      </button>
+      <button class="quick-btn" onclick="quickAdd('global', 20)">
+        <strong>🌍 20 USD</strong>
+        <span>إضافة فورية</span>
+      </button>
+      <button class="quick-btn" onclick="quickAdd('tr', 100)">
+        <strong>🇹🇷 100 TRY</strong>
+        <span>إضافة فورية</span>
+      </button>
     </div>
-  </div>
 
-  <!-- Cart & Checkout Modal -->
-  <div class="modal-overlay" id="cart-modal">
-    <div class="modal">
-      <div class="modal-header">
-        <h3>🛒 سلة الطلبات وإتمام الشراء</h3>
-        <button class="close-btn" onclick="closeModal('cart-modal')">✕</button>
-      </div>
+    <div class="page-head"><div class="page-title">🏳️ اختر الدولة</div></div>
+    <input class="search-box" type="search" id="country-search" placeholder="ابحث عن دولة (مثال: بريطانيا، السعودية، كندا...)" oninput="renderCountriesGrid()" />
+    <div class="countries-grid" id="countries-grid"></div>
+  </section>
 
-      <div id="cart-items"></div>
-
-      <div id="checkout-section" style="display:none;">
-        <div class="section-label">🏦 اختر البنك / طريقة الدفع:</div>
-        <div class="bank-grid" id="bank-grid"></div>
-        <div class="bank-info-box" id="bank-info"></div>
-
-        <div class="section-label">👤 معلومات التوصيل:</div>
-        <input class="input-field" id="cust-name" type="text" placeholder="الاسم الكامل ديالك" />
-        <input class="input-field" id="cust-phone" type="tel" placeholder="رقم الواتساب أو تيليجرام" />
-        <input class="input-field" id="cust-note" type="text" placeholder="ملاحظة (اختياري) أو رقم التحويل" />
-
-        <div class="total-row">
-          <span>المجموع الإجمالي:</span>
-          <span id="cart-total" style="color: var(--ps-glow);">0 DH</span>
+  <!-- صفحة 2: الباقات -->
+  <section class="page" id="page-2">
+    <div class="page-head">
+      <div class="page-title" id="page2-title">الباقات</div>
+      <button class="btn-back" onclick="goPage(1)">← الدول</button>
+    </div>
+    <div class="card-box">
+      <div class="live-counter-box">
+        <div class="live-stat">
+          <span>عدد الباقات في السلة + المحددة</span>
+          <strong id="live-total-cards">0</strong>
         </div>
-
-        <button class="btn-primary" id="submit-btn" onclick="submitOrder()">🚀 إرسال الطلب للتأكيد</button>
+        <div class="live-stat">
+          <span>مجموع القيمة التقريبي</span>
+          <strong id="live-total-value">0</strong>
+        </div>
       </div>
+
+      <div class="hint-bar">
+        <span id="selected-summary">ورك على الخانة أو + باش تزيد العدد (مثال: 10×2 أو 10 و 20)</span>
+        <button class="clear-sel-btn" onclick="clearSelection()">تصفير</button>
+      </div>
+      <div class="denoms" id="denom-grid"></div>
+      <button class="btn-main" id="add-multi-btn" onclick="addSelectedToCart()">➕ إضافة المختار للسلة</button>
+    </div>
+  </section>
+
+  <!-- صفحة 3: البنك -->
+  <section class="page" id="page-3">
+    <div class="page-head">
+      <div class="page-title">💳 اختر البنك</div>
+      <button class="btn-back" onclick="goPage(2)">← الباقات</button>
+    </div>
+    <div class="card-box">
+      <div class="pay-grid" id="pay-grid"></div>
+      <div class="pay-box">
+        <div class="pay-box-top">
+          <span id="bank-live-badge">🏦 CIH</span>
+          <button class="copy-btn" onclick="copyPaymentRef()">نسخ المعرف</button>
+        </div>
+        <div class="pay-note" id="pay-note"></div>
+      </div>
+      <button class="btn-main" onclick="goPage(4)">متابعة بالبنك المختار ←</button>
+    </div>
+  </section>
+
+  <!-- صفحة 4: المعلومات والإرسال -->
+  <section class="page" id="page-4">
+    <div class="page-head">
+      <div class="page-title">📝 معلومات الطلب</div>
+      <button class="btn-back" onclick="goPage(3)">← البنك</button>
+    </div>
+    <div class="card-box">
+      <div class="row-actions">
+        <span style="font-size:13px;font-weight:800;">🎟️ الباقات المختارة</span>
+        <button class="del-btn" onclick="clearCart()">تفريغ الكل</button>
+      </div>
+      <div class="cart-list" id="cart-list"></div>
+
+      <div class="field">
+        <label>الاسم</label>
+        <input class="input" type="text" id="cust-name" placeholder="الاسم" oninput="saveDraft()" />
+      </div>
+      <div class="field">
+        <label>رقم الهاتف / واتساب</label>
+        <input class="input" type="tel" id="cust-phone" placeholder="06XXXXXXXX" oninput="saveDraft()" />
+      </div>
+      <div class="field">
+        <label>ملاحظات (اختياري — رقم الوصل أو الريجون)</label>
+        <input class="input" type="text" id="cust-note" placeholder="اكتب ملاحظتك هنا..." oninput="saveDraft()" />
+      </div>
+
+      <div class="total-bar">
+        <span>البنك: <strong id="selected-bank-label">🏦 CIH</strong></span>
+        <span id="cart-total" style="color:var(--glow);">0 باقة</span>
+      </div>
+      <div class="assurance">✅ تأكيد الطلب والثمن النهائي يتم قبل إتمام الدفع</div>
+
+      <button class="btn-main" id="submit-btn" onclick="submitOrder()">🚀 إرسال الطلب</button>
+    </div>
+  </section>
+
+  <!-- نافذة البائع السرية -->
+  <div class="modal-bg" id="seller-modal" onclick="if(event.target.id==='seller-modal')closeSellerModal()">
+    <div class="modal-card">
+      <div class="page-head">
+        <div class="page-title">🔒 وضع البائع (سري)</div>
+        <button class="btn-back" onclick="closeSellerModal()">✕</button>
+      </div>
+      <div class="field">
+        <label>ثمن الشراء من Eneba (MAD)</label>
+        <input class="input" type="number" step="0.5" id="seller-cost" placeholder="مثال: 90" oninput="calcProfit()" />
+      </div>
+      <div class="field">
+        <label>ثمن البيع للزبون (MAD)</label>
+        <input class="input" type="number" step="0.5" id="seller-price" placeholder="مثال: 115" oninput="calcProfit()" />
+      </div>
+      <div id="seller-profit" style="font-size:13px;font-weight:900;color:#6ee7b7;margin-bottom:10px;">الربح المتوقع: 0 MAD</div>
+      <button class="btn-main" onclick="closeSellerModal()">حفظ للطلب الحالي</button>
     </div>
   </div>
 
   <script>
-    // ✅ رابط Cloudflare Worker الجديد ديالك
     const WORKER_URL = "https://bobtix-order-worker-v.hsostudios936.workers.dev";
+    const SELLER_PIN = "2026";
     const tg = window.Telegram?.WebApp;
-    if (tg) {
-      tg.expand();
-      tg.ready();
-    }
+    if (tg) { tg.expand(); tg.ready(); }
 
-    // 🏦 قائمة البنوك — عدّل الـ RIB والاسم ديالك هنا
-    const BANKS = [
-      {
-        id: "CIH",
-        name: "CIH Bank",
-        sub: "تحويل فوري",
-        details: "🏦 <b>CIH Bank</b><br>الاسم: <b>EL HASSAN OUDFI</b><br>RIB: <b style='direction:ltr;display:inline-block;'>230 000 0000000000000000 00</b>"
-      },
-      {
-        id: "ATTIJARI",
-        name: "التجاري وفا بنك",
-        sub: "Attijariwafa",
-        details: "🏦 <b>Attijariwafa Bank</b><br>الاسم: <b>EL HASSAN OUDFI</b><br>RIB: <b style='direction:ltr;display:inline-block;'>007 000 0000000000000000 00</b>"
-      },
-      {
-        id: "BARID",
-        name: "البريد بنك",
-        sub: "Al Barid Bank",
-        details: "🏦 <b>Al Barid Bank</b><br>الاسم: <b>EL HASSAN OUDFI</b><br>رقم الحساب: <b style='direction:ltr;display:inline-block;'>0000000000</b>"
-      },
-      {
-        id: "CASHPLUS",
-        name: "Cash Plus / Wafacash",
-        sub: "إرسال نقدي",
-        details: "💵 <b>Cash Plus / Wafacash</b><br>صيفط التحويل باسم: <b>EL HASSAN OUDFI</b><br>من بعد كتب الكود فـ خانة الملاحظات."
-      }
+    const COUNTRIES = [
+      { id: "us", flag: "🇺🇸", name: "أمريكا", en: "United States", curr: "USD", stock: "فوري", hot: true },
+      { id: "global", flag: "🌍", name: "العالمي", en: "Global", curr: "USD", stock: "فوري", hot: true },
+      { id: "de", flag: "🇩🇪", name: "ألمانيا", en: "Germany", curr: "EUR", stock: "فوري" },
+      { id: "gb", flag: "🇬🇧", name: "بريطانيا", en: "United Kingdom", curr: "GBP", stock: "فوري" },
+      { id: "fr", flag: "🇫🇷", name: "فرنسا", en: "France", curr: "EUR", stock: "فوري" },
+      { id: "it", flag: "🇮🇹", name: "إيطاليا", en: "Italy", curr: "EUR", stock: "فوري" },
+      { id: "es", flag: "🇪🇸", name: "إسبانيا", en: "Spain", curr: "EUR", stock: "فوري" },
+      { id: "at", flag: "🇦🇹", name: "النمسا", en: "Austria", curr: "EUR", stock: "حسب الطلب" },
+      { id: "be", flag: "🇧🇪", name: "بلجيكا", en: "Belgium", curr: "EUR", stock: "حسب الطلب" },
+      { id: "fi", flag: "🇫🇮", name: "فنلندا", en: "Finland", curr: "EUR", stock: "حسب الطلب" },
+      { id: "ie", flag: "🇮🇪", name: "إيرلندا", en: "Ireland", curr: "EUR", stock: "حسب الطلب" },
+      { id: "lu", flag: "🇱🇺", name: "لوكسمبورغ", en: "Luxembourg", curr: "EUR", stock: "حسب الطلب" },
+      { id: "nl", flag: "🇳🇱", name: "هولندا", en: "Netherlands", curr: "EUR", stock: "حسب الطلب" },
+      { id: "br", flag: "🇧🇷", name: "البرازيل", en: "Brazil", curr: "BRL", stock: "حسب الطلب" },
+      { id: "se", flag: "🇸🇪", name: "السويد", en: "Sweden", curr: "SEK", stock: "حسب الطلب" },
+      { id: "no", flag: "🇳🇴", name: "النرويج", en: "Norway", curr: "NOK", stock: "حسب الطلب" },
+      { id: "pl", flag: "🇵🇱", name: "بولندا", en: "Poland", curr: "PLN", stock: "حسب الطلب" },
+      { id: "mx", flag: "🇲🇽", name: "المكسيك", en: "Mexico", curr: "MXN", stock: "حسب الطلب" },
+      { id: "sa", flag: "🇸🇦", name: "السعودية", en: "Saudi Arabia", curr: "SAR", stock: "فوري" },
+      { id: "dk", flag: "🇩🇰", name: "الدنمارك", en: "Denmark", curr: "DKK", stock: "حسب الطلب" },
+      { id: "au", flag: "🇦🇺", name: "أستراليا", en: "Australia", curr: "AUD", stock: "حسب الطلب" },
+      { id: "ae", flag: "🇦🇪", name: "الإمارات", en: "United Arab Emirates", curr: "AED", stock: "فوري" },
+      { id: "hu", flag: "🇭🇺", name: "المجر", en: "Hungary", curr: "HUF", stock: "حسب الطلب" },
+      { id: "ca", flag: "🇨🇦", name: "كندا", en: "Canada", curr: "CAD", stock: "فوري" },
+      { id: "hr", flag: "🇭🇷", name: "كرواتيا", en: "Croatia", curr: "EUR", stock: "حسب الطلب" },
+      { id: "hk", flag: "🇭🇰", name: "هونغ كونغ", en: "Hong Kong", curr: "HKD", stock: "حسب الطلب" },
+      { id: "za", flag: "🇿🇦", name: "جنوب أفريقيا", en: "South Africa", curr: "ZAR", stock: "حسب الطلب" },
+      { id: "cz", flag: "🇨🇿", name: "التشيك", en: "Czech Republic", curr: "CZK", stock: "حسب الطلب" },
+      { id: "ch", flag: "🇨🇭", name: "سويسرا", en: "Switzerland", curr: "CHF", stock: "حسب الطلب" },
+      { id: "in", flag: "🇮🇳", name: "الهند", en: "India", curr: "INR", stock: "فوري" },
+      { id: "jp", flag: "🇯🇵", name: "اليابان", en: "Japan", curr: "JPY", stock: "فوري" },
+      { id: "kr", flag: "🇰🇷", name: "كوريا", en: "South Korea", curr: "KRW", stock: "حسب الطلب" },
+      { id: "tr", flag: "🇹🇷", name: "تركيا", en: "Turkey", curr: "TRY", stock: "فوري" },
+      { id: "ua", flag: "🇺🇦", name: "أوكرانيا", en: "Ukraine", curr: "UAH", stock: "حسب الطلب" }
     ];
 
-    // 🎮 منتجات بطاقات PlayStation
-    const PRODUCTS = [
-      {
-        id: 1, region: "usa", name: "PSN أمريكي (USA)", flag: "🇺🇸", curr: "USD", art: "",
-        variants: [
-          { label: "$10 USD", price: 110 },
-          { label: "$20 USD", price: 215 },
-          { label: "$50 USD", price: 525 },
-          { label: "$100 USD", price: 1030 }
-        ]
-      },
-      {
-        id: 2, region: "uae", name: "PSN إماراتي (UAE)", flag: "🇦🇪", curr: "AED", art: "art-uae",
-        variants: [
-          { label: "$10 UAE", price: 115 },
-          { label: "$20 UAE", price: 220 },
-          { label: "$50 UAE", price: 535 },
-          { label: "$100 UAE", price: 1045 }
-        ]
-      },
-      {
-        id: 3, region: "tr", name: "PSN تركي (TR)", flag: "🇹🇷", curr: "TRY", art: "art-tr",
-        variants: [
-          { label: "250 TRY", price: 85 },
-          { label: "500 TRY", price: 165 },
-          { label: "1000 TRY", price: 320 },
-          { label: "2000 TRY", price: 625 }
-        ]
-      },
-      {
-        id: 4, region: "in", name: "PSN هندي (IND)", flag: "🇮🇳", curr: "INR", art: "art-in",
-        variants: [
-          { label: "1000 INR", price: 135 },
-          { label: "2000 INR", price: 265 },
-          { label: "3000 INR", price: 390 },
-          { label: "5000 INR", price: 640 }
-        ]
-      }
+    const DENOMS = Array.from({ length: 20 }, (_, i) => (i + 1) * 5);
+
+    const PAYMENTS = [
+      { id: "CIH", icon: "🏦", label: "CIH", sub: "بنك مغربي · تحويل فوري", color: "#f97316", ref: "RIB CIH (حدّثه هنا)", note: "تحويل فوري أو وكالة مع كتابة مرجع الوصل فالملاحظات." },
+      { id: "CASHPLUS", icon: "💵", label: "Cash Plus", sub: "وكالة · إيداع نقدي", color: "#eab308", ref: "Cash Plus / الاسم الكامل", note: "إيداع نقدي من أقرب وكالة مع ذكر الاسم ورقم الوصل." },
+      { id: "SIMPLE", icon: "📱", label: "Simple", sub: "التجاري وفا بنك · رقمي", color: "#ef4444", ref: "RIB Simple (حدّثه هنا)", note: "تحويل سريع عبر حساب Attijariwafa Simple." },
+      { id: "BINANCE", icon: "🟡", label: "Binance", sub: "كريبتو · USDT / Pay", color: "#facc15", ref: "Binance Pay ID", note: "إرسال USDT عبر Binance Pay أو P2P حسب الاتفاق." },
+      { id: "PAYPAL", icon: "🅿️", label: "PayPal", sub: "دولي · Friends & Family", color: "#38bdf8", ref: "paypal.me/username", note: "إرسال عبر Friends & Family لتفادي الرسوم." },
+      { id: "BYBIT", icon: "⚫", label: "Bybit", sub: "كريبتو · تحويل / P2P", color: "#a855f7", ref: "Bybit UID", note: "تحويل داخلي أو P2P بعملة USDT." }
     ];
 
-    let cart = [];
-    let activeProduct = null;
-    let selectedVariantIdx = 0;
-    let selectedBank = BANKS[0];
+    let activeCountry = COUNTRIES[0];
+    let selectedCounts = {};
+    let activePayment = PAYMENTS[0];
+    let cart = JSON.parse(localStorage.getItem("bobtix_cart") || "[]");
+    let tapCount = 0;
 
-    function notify(msg, isError = false) {
-      const t = document.getElementById("toast");
-      t.innerText = msg;
-      t.style.borderColor = isError ? "#ef4444" : "#00a8ff";
-      t.style.display = "block";
-      setTimeout(() => { t.style.display = "none"; }, 3800);
+    function toast(msg, err = false) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.style.borderColor = err ? "#ef4444" : "#38bdf8";
+      el.style.display = "block";
+      clearTimeout(window._t);
+      window._t = setTimeout(() => { el.style.display = "none"; }, 3000);
     }
 
-    function renderProducts(region = "all") {
-      const grid = document.getElementById("products-grid");
-      const list = region === "all" ? PRODUCTS : PRODUCTS.filter(p => p.region === region);
-      grid.innerHTML = list.map(p => `
-        <div class="card" onclick="openProduct(${p.id})">
-          <div class="card-art ${p.art}">
-            <div class="art-top">
-              <span class="flag">${p.flag}</span>
-              <span class="curr">${p.curr}</span>
-            </div>
-            <div class="art-title">PLAYSTATION STORE</div>
-          </div>
-          <div class="card-body">
-            <div class="card-name">${p.name}</div>
-            <div class="card-price">ابتداءً من ${p.variants[0].price} DH</div>
-          </div>
-        </div>
-      `).join("");
+    function handleSecretTap() {
+      tapCount++;
+      clearTimeout(window._tapReset);
+      window._tapReset = setTimeout(() => { tapCount = 0; }, 1200);
+      if (tapCount >= 5) {
+        tapCount = 0;
+        const pin = prompt("رمز البائع:");
+        if (pin === SELLER_PIN) document.getElementById("seller-modal").classList.add("open");
+      }
+    }
+    function closeSellerModal() { document.getElementById("seller-modal").classList.remove("open"); }
+    function calcProfit() {
+      const c = Number(document.getElementById("seller-cost").value) || 0;
+      const p = Number(document.getElementById("seller-price").value) || 0;
+      document.getElementById("seller-profit").textContent = `الربح المتوقع: ${(p - c).toFixed(2)} MAD`;
     }
 
-    function filterRegion(region, el) {
-      document.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
-      el.classList.add("active");
-      renderProducts(region);
-    }
-
-    function openProduct(id) {
-      activeProduct = PRODUCTS.find(p => p.id === id);
-      selectedVariantIdx = 0;
-      document.getElementById("pm-title").innerText = `${activeProduct.flag} ${activeProduct.name}`;
-      renderVariants();
-      document.getElementById("product-modal").classList.add("open");
-    }
-
-    function renderVariants() {
-      const box = document.getElementById("pm-variants");
-      box.innerHTML = activeProduct.variants.map((v, i) => `
-        <div class="variant-btn ${i === selectedVariantIdx ? 'selected' : ''}" onclick="selectVariant(${i})">
-          <span class="variant-val">${v.label}</span>
-          <span class="variant-mad">${v.price} DH</span>
-        </div>
-      `).join("");
-    }
-
-    function selectVariant(i) {
-      selectedVariantIdx = i;
-      renderVariants();
-    }
-
-    function addToCart() {
-      const v = activeProduct.variants[selectedVariantIdx];
-      cart.push({
-        name: `${activeProduct.name} - ${v.label}`,
-        price: v.price
+    function goPage(num) {
+      [1, 2, 3, 4].forEach(n => {
+        document.getElementById(`page-${n}`).classList.toggle("active", n === num);
+        document.getElementById(`pill-${n}`).classList.toggle("active", n === num);
       });
-      updateCartBadge();
-      closeModal("product-modal");
-      notify("✅ تمت الإضافة للسلة!");
+      if (num === 2) renderDenoms();
+      if (num === 4) renderCart();
+      syncTgMainButton(num);
+      window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
-    function updateCartBadge() {
-      document.getElementById("cart-count").innerText = cart.length;
+    function syncTgMainButton(num) {
+      if (!tg?.MainButton) return;
+      tg.MainButton.offClick(submitOrder);
+      if (num === 4) {
+        tg.MainButton.setText("🚀 إرسال الطلب");
+        tg.MainButton.onClick(submitOrder);
+        tg.MainButton.show();
+      } else {
+        tg.MainButton.hide();
+      }
     }
 
-    function renderBanks() {
-      const grid = document.getElementById("bank-grid");
-      grid.innerHTML = BANKS.map(b => `
-        <div class="bank-card ${b.id === selectedBank.id ? 'selected' : ''}" onclick="selectBank('${b.id}')">
-          <div class="bank-name">${b.name}</div>
-          <div class="bank-sub">${b.sub}</div>
+    function renderCountriesGrid() {
+      const q = (document.getElementById("country-search")?.value || "").trim().toLowerCase();
+      const filtered = COUNTRIES.filter(c =>
+        !q || c.name.toLowerCase().includes(q) || c.en.toLowerCase().includes(q) || c.curr.toLowerCase().includes(q)
+      );
+      document.getElementById("countries-grid").innerHTML = filtered.map(c => `
+        <div class="country-card" onclick="openCountry('${c.id}')">
+          ${c.hot ? `<span class="hot-ribbon">🔥 الأكثر طلباً</span>` : ""}
+          <div class="country-flag">${c.flag}</div>
+          <div class="country-name">${c.name}</div>
+          <div class="country-meta">
+            <span class="country-curr">${c.curr}</span>
+            <span class="stock-tag ${c.stock !== "فوري" ? "req" : ""}">${c.stock}</span>
+          </div>
+        </div>
+      `).join("") || `<div style="grid-column:1/-1;text-align:center;color:var(--muted);padding:16px;font-size:12px;">ما لقينا حتى دولة بهاد الاسم.</div>`;
+    }
+
+    function quickAdd(countryId, denom) {
+      const c = COUNTRIES.find(x => x.id === countryId) || COUNTRIES[0];
+      cart.push({
+        flag: c.flag,
+        country: c.name,
+        curr: c.curr,
+        name: `${c.flag} ${c.name} — ${denom} ${c.curr} ×1`,
+        denomination: denom,
+        qty: 1,
+        price: denom
+      });
+      localStorage.setItem("bobtix_cart", JSON.stringify(cart));
+      renderCart();
+      updateLiveCounter();
+      toast(`⚡ تمت إضافة ${c.name} ${denom} ${c.curr}`);
+      goPage(3);
+    }
+
+    function openCountry(id) {
+      activeCountry = COUNTRIES.find(c => c.id === id) || COUNTRIES[0];
+      selectedCounts = {};
+      document.getElementById("page2-title").textContent = `${activeCountry.flag} ${activeCountry.name}`;
+      renderDenoms();
+      goPage(2);
+    }
+
+    function changeQty(denom, delta, ev) {
+      if (ev) ev.stopPropagation();
+      const next = (selectedCounts[denom] || 0) + delta;
+      if (next <= 0) delete selectedCounts[denom];
+      else selectedCounts[denom] = next;
+      renderDenoms();
+    }
+
+    function clearSelection() {
+      selectedCounts = {};
+      renderDenoms();
+    }
+
+    function updateLiveCounter() {
+      const cartQty = cart.reduce((s, x) => s + (x.qty || 1), 0);
+      const selQty = Object.values(selectedCounts).reduce((s, q) => s + q, 0);
+      const selVal = Object.entries(selectedCounts).reduce((s, [d, q]) => s + Number(d) * q, 0);
+      const cartVal = cart.reduce((s, x) => s + ((x.denomination || x.price || 0) * (x.qty || 1)), 0);
+
+      document.getElementById("live-total-cards").textContent = `${cartQty + selQty} خانة`;
+      document.getElementById("live-total-value").textContent = selQty ? `${selVal} ${activeCountry.curr} (+${cartVal})` : `${cartVal}`;
+    }
+
+    function renderDenoms() {
+      document.getElementById("denom-grid").innerHTML = DENOMS.map(d => {
+        const qty = selectedCounts[d] || 0;
+        return `
+          <div class="denom ${qty > 0 ? "selected" : ""}" onclick="changeQty(${d}, 1, event)">
+            <strong>${d} ${activeCountry.curr}</strong>
+            <div class="qty-ctrl">
+              <button class="qty-btn" onclick="changeQty(${d}, -1, event)">-</button>
+              <span class="qty-num">${qty}</span>
+              <button class="qty-btn" onclick="changeQty(${d}, 1, event)">+</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      const entries = Object.entries(selectedCounts);
+      const summary = document.getElementById("selected-summary");
+      const btn = document.getElementById("add-multi-btn");
+      if (!entries.length) {
+        summary.textContent = "ورك على الخانة أو + باش تزيد العدد (مثال: 10×2 أو 10 و 20)";
+        btn.textContent = "➕ إضافة المختار للسلة";
+      } else {
+        const parts = entries.map(([d, q]) => `${d} ${activeCountry.curr} ×${q}`);
+        summary.textContent = `المختار: ${parts.join(" + ")}`;
+        const totalCards = entries.reduce((s, [, q]) => s + q, 0);
+        btn.textContent = `➕ إضافة (${totalCards}) باقة للسلة`;
+      }
+      updateLiveCounter();
+    }
+
+    function addSelectedToCart() {
+      const entries = Object.entries(selectedCounts);
+      if (!entries.length) return toast("⚠️ اختار باقة وحدة على الأقل", true);
+
+      entries.forEach(([denomStr, qty]) => {
+        const denom = Number(denomStr);
+        cart.push({
+          flag: activeCountry.flag,
+          country: activeCountry.name,
+          curr: activeCountry.curr,
+          name: `${activeCountry.flag} ${activeCountry.name} — ${denom} ${activeCountry.curr} ×${qty}`,
+          denomination: denom,
+          qty,
+          price: denom * qty
+        });
+      });
+
+      localStorage.setItem("bobtix_cart", JSON.stringify(cart));
+      selectedCounts = {};
+      renderDenoms();
+      renderCart();
+      toast("✅ تمت إضافة الباقات، اختر البنك");
+      goPage(3);
+    }
+
+    function renderPayments() {
+      document.getElementById("pay-grid").innerHTML = PAYMENTS.map(p => `
+        <div class="pay-card ${p.id === activePayment.id ? "active" : ""}" style="--brand-color:${p.color}" onclick="selectPayment('${p.id}')">
+          <div class="pay-top"><span class="pay-icon">${p.icon}</span><span class="pay-check">✓</span></div>
+          <div class="pay-name">${p.label}</div>
+          <div class="pay-sub">${p.sub}</div>
         </div>
       `).join("");
-      document.getElementById("bank-info").innerHTML = selectedBank.details;
+      const badge = `${activePayment.icon} ${activePayment.label}`;
+      document.getElementById("bank-live-badge").textContent = badge;
+      document.getElementById("pay-note").textContent = `${activePayment.ref} — ${activePayment.note}`;
+      document.getElementById("selected-bank-label").textContent = badge;
     }
 
-    function selectBank(id) {
-      selectedBank = BANKS.find(b => b.id === id);
-      renderBanks();
+    function selectPayment(id) {
+      activePayment = PAYMENTS.find(p => p.id === id) || PAYMENTS[0];
+      renderPayments();
+      toast(`💳 تم اختيار ${activePayment.label}`);
     }
 
-    function openCart() {
-      const container = document.getElementById("cart-items");
-      const checkout = document.getElementById("checkout-section");
+    function copyPaymentRef() {
+      navigator.clipboard?.writeText(activePayment.ref).catch(() => {});
+      toast(`📋 تم نسخ: ${activePayment.ref}`);
+    }
 
-      if (cart.length === 0) {
-        container.innerHTML = `<p style="text-align:center;color:#94a3b8;padding:24px 0;">السلة خاوية دابا، اختار شي بطاقة 🎮</p>`;
-        checkout.style.display = "none";
-      } else {
-        container.innerHTML = cart.map((item, i) => `
-          <div class="cart-item">
-            <div>
-              <div style="font-size:13px;font-weight:800;">${item.name}</div>
-              <div style="font-size:12px;color:var(--ps-glow);">${item.price} DH</div>
-            </div>
-            <button class="remove-btn" onclick="removeItem(${i})">حذف</button>
-          </div>
-        `).join("");
-        const total = cart.reduce((s, item) => s + item.price, 0);
-        document.getElementById("cart-total").innerText = `${total} DH`;
-        checkout.style.display = "block";
-        renderBanks();
+    function saveDraft() {
+      localStorage.setItem("bobtix_draft", JSON.stringify({
+        name: document.getElementById("cust-name").value,
+        phone: document.getElementById("cust-phone").value,
+        note: document.getElementById("cust-note").value
+      }));
+    }
+
+    function loadDraft() {
+      const d = JSON.parse(localStorage.getItem("bobtix_draft") || "{}");
+      if (d.name) document.getElementById("cust-name").value = d.name;
+      if (d.phone) document.getElementById("cust-phone").value = d.phone;
+      if (d.note) document.getElementById("cust-note").value = d.note;
+    }
+
+    function changeCartQty(index, delta) {
+      const item = cart[index];
+      if (!item) return;
+      const next = (item.qty || 1) + delta;
+      if (next <= 0) cart.splice(index, 1);
+      else {
+        item.qty = next;
+        item.price = (item.denomination || 0) * next;
+        if (item.country && item.denomination && item.curr) {
+          item.name = `${item.flag || "🌍"} ${item.country} — ${item.denomination} ${item.curr} ×${next}`;
+        }
       }
-      document.getElementById("cart-modal").classList.add("open");
+      localStorage.setItem("bobtix_cart", JSON.stringify(cart));
+      renderCart();
+      updateLiveCounter();
     }
 
-    function removeItem(i) {
+    function renderCart() {
+      const totalCards = cart.reduce((s, x) => s + (x.qty || 1), 0);
+      document.getElementById("cart-count").textContent = totalCards;
+      document.getElementById("selected-bank-label").textContent = `${activePayment.icon} ${activePayment.label}`;
+      const list = document.getElementById("cart-list");
+      if (!cart.length) {
+        list.innerHTML = `<div style="color:var(--muted);font-size:12px;padding:12px 0;text-align:center;">ما كاينة حتى باقة فالسلة — ارجع للصفحة 1 واختار دولة.</div>`;
+        document.getElementById("cart-total").textContent = "0 باقة";
+        return;
+      }
+      list.innerHTML = cart.map((item, i) => `
+        <div class="ticket-card">
+          <div class="ticket-left">
+            <div class="ticket-chip">${item.flag || "🎟️"}</div>
+            <div>
+              <div class="ticket-title">${item.country ? `${item.country} · ${item.denomination} ${item.curr}` : item.name}</div>
+              <div class="ticket-sub">العدد: ×${item.qty || 1}</div>
+            </div>
+          </div>
+          <div class="ticket-right">
+            <button class="t-qty-btn" onclick="changeCartQty(${i}, -1)">-</button>
+            <span class="t-qty-num">${item.qty || 1}</span>
+            <button class="t-qty-btn" onclick="changeCartQty(${i}, 1)">+</button>
+            <button class="del-btn" onclick="removeCart(${i})">✕</button>
+          </div>
+        </div>
+      `).join("");
+      document.getElementById("cart-total").textContent = `${totalCards} باقة`;
+    }
+
+    function removeCart(i) {
       cart.splice(i, 1);
-      updateCartBadge();
-      openCart();
+      localStorage.setItem("bobtix_cart", JSON.stringify(cart));
+      renderCart();
+      updateLiveCounter();
     }
 
-    function closeModal(id) {
-      document.getElementById(id).classList.remove("open");
+    function clearCart() {
+      cart = [];
+      localStorage.setItem("bobtix_cart", "[]");
+      renderCart();
+      updateLiveCounter();
     }
 
     async function submitOrder() {
+      if (!cart.length) return toast("⚠️ زيد باقة للسلة أولاً", true);
       const name = document.getElementById("cust-name").value.trim();
       const phone = document.getElementById("cust-phone").value.trim();
       const note = document.getElementById("cust-note").value.trim();
-
-      if (!name || !phone) {
-        notify("⚠️ عافاك دخل الاسم ورقم الهاتف", true);
-        return;
-      }
+      if (!name || phone.replace(/\D/g, "").length < 8) return toast("⚠️ دخل الاسم ورقم هاتف صحيح", true);
 
       const btn = document.getElementById("submit-btn");
       btn.disabled = true;
-      btn.innerText = "⏳ جاري إرسال الطلب...";
+      btn.textContent = "⏳ جاري إرسال الطلب...";
 
-      const total = cart.reduce((s, item) => s + item.price, 0);
+      const sellerCost = Number(document.getElementById("seller-cost").value) || 0;
+      const sellerPrice = Number(document.getElementById("seller-price").value) || 0;
+      const totalDenom = cart.reduce((s, x) => s + ((x.denomination || x.price || 0) * (x.qty || 1)), 0);
+
       const payload = {
         customer: { name, phone, note },
-        bank: selectedBank.name,
+        bank: `${activePayment.icon} ${activePayment.label}`,
         items: cart,
-        total,
-        tgUser: tg?.initDataUnsafe?.user ? {
-          id: tg.initDataUnsafe.user.id,
-          username: tg.initDataUnsafe.user.username || null,
-          first_name: tg.initDataUnsafe.user.first_name || null
-        } : null
+        total: totalDenom,
+        sellerMeta: sellerPrice ? { costMad: sellerCost, sellMad: sellerPrice, profitMad: sellerPrice - sellerCost } : null,
+        tgUser: tg?.initDataUnsafe?.user || null
       };
 
       try {
-        const res = await fetch(`${WORKER_URL}/order`, {
+        const res = await fetch(WORKER_URL, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify(payload)
         });
-
         const data = await res.json();
         if (!res.ok || !data.ok) throw new Error(data.error || `HTTP ${res.status}`);
 
-        cart = [];
-        updateCartBadge();
-        closeModal("cart-modal");
-        notify(`✅ تم إرسال طلبك بنجاح! رقم الطلب: ${data.orderId || "جديد"}`);
+        clearCart();
+        document.getElementById("cust-note").value = "";
+        saveDraft();
+        toast(`✅ تم إرسال الطلب (${data.orderId || "OK"})`);
+        goPage(1);
       } catch (err) {
-        notify(`❌ خطأ: ${err.message}`, true);
+        toast(`❌ خطأ: ${err.message}`, true);
       } finally {
         btn.disabled = false;
-        btn.innerText = "🚀 إرسال الطلب للتأكيد";
+        btn.textContent = "🚀 إرسال الطلب";
       }
     }
 
-    renderProducts();
+    renderCountriesGrid();
+    renderPayments();
+    loadDraft();
+    renderCart();
+    updateLiveCounter();
   </script>
 </body>
 </html>
