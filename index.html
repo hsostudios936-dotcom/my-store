@@ -1,0 +1,1036 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>BOBTIX _GEM - Gaming Store</title>
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-main: #05070e;
+            --bg-card: #0c111e;
+            --bg-elevated: #131a2e;
+            --accent-blue: #0070d1;
+            --accent-cyan: #00d2ff;
+            --text-main: #ffffff;
+            --text-muted: #8a99b5;
+            --border-glass: rgba(255, 255, 255, 0.08);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Cairo', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: var(--bg-main);
+            color: var(--text-main);
+            min-height: 100vh;
+            padding-bottom: 110px;
+            overflow-x: hidden;
+            background-image:
+                radial-gradient(circle at 90% 0%, rgba(0, 112, 209, 0.25) 0%, transparent 45%),
+                radial-gradient(circle at 10% 35%, rgba(16, 185, 129, 0.1) 0%, transparent 40%);
+        }
+
+        .header {
+            position: sticky;
+            top: 0;
+            z-index: 40;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 14px;
+            background: rgba(5, 7, 14, 0.92);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border-glass);
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .brand-logo {
+            width: 40px;
+            height: 40px;
+            border-radius: 13px;
+            background: linear-gradient(135deg, #0070d1, #00d2ff);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 19px;
+            box-shadow: 0 4px 18px rgba(0, 168, 255, 0.4);
+        }
+
+        .brand-title {
+            font-size: 15px;
+            font-weight: 900;
+            letter-spacing: 0.5px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .badge-vip {
+            background: rgba(0, 210, 255, 0.15);
+            color: #38bdf8;
+            font-size: 10px;
+            padding: 1px 6px;
+            border-radius: 6px;
+            border: 1px solid rgba(56, 189, 248, 0.35);
+        }
+
+        .brand-sub {
+            font-size: 11px;
+            color: var(--text-muted);
+        }
+
+        .cart-btn {
+            position: relative;
+            width: 42px;
+            height: 42px;
+            border-radius: 13px;
+            background: var(--bg-elevated);
+            border: 1px solid var(--border-glass);
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: transform 0.15s;
+        }
+
+        .cart-btn:active { transform: scale(0.92); }
+
+        .cart-count {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background: #ff2e54;
+            color: #fff;
+            font-size: 10px;
+            font-weight: 900;
+            min-width: 19px;
+            height: 19px;
+            border-radius: 10px;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 0 4px;
+            box-shadow: 0 2px 10px rgba(255, 46, 84, 0.65);
+        }
+
+        .search-wrap { padding: 10px 14px 4px; }
+
+        .search-box {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        .search-input {
+            width: 100%;
+            background: var(--bg-card);
+            border: 1px solid var(--border-glass);
+            border-radius: 14px;
+            padding: 11px 38px 11px 12px;
+            color: #fff;
+            font-size: 12.5px;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        .search-input:focus { border-color: var(--accent-cyan); }
+
+        .search-icon {
+            position: absolute;
+            right: 12px;
+            color: var(--text-muted);
+            pointer-events: none;
+        }
+
+        .categories {
+            display: flex;
+            gap: 7px;
+            overflow-x: auto;
+            padding: 10px 14px 12px;
+            scrollbar-width: none;
+        }
+        .categories::-webkit-scrollbar { display: none; }
+
+        .cat-pill {
+            background: var(--bg-card);
+            border: 1px solid var(--border-glass);
+            color: var(--text-muted);
+            padding: 7px 14px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 800;
+            white-space: nowrap;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .cat-pill.active {
+            background: linear-gradient(135deg, #0070d1, #00509d);
+            color: #fff;
+            border-color: rgba(255,255,255,0.25);
+            box-shadow: 0 4px 14px rgba(0, 112, 209, 0.45);
+        }
+
+        .category-section { margin-bottom: 20px; }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 6px 14px 10px;
+        }
+
+        .section-title {
+            font-size: 14px;
+            font-weight: 900;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .section-count {
+            font-size: 10px;
+            font-weight: 800;
+            color: #38bdf8;
+            background: rgba(56, 189, 248, 0.12);
+            border: 1px solid rgba(56, 189, 248, 0.25);
+            padding: 2px 8px;
+            border-radius: 8px;
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+            padding: 0 12px;
+        }
+
+        .card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-glass);
+            border-radius: 16px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: transform 0.16s ease;
+            cursor: pointer;
+        }
+
+        .card:active { transform: scale(0.95); }
+
+        .gift-card-art {
+            height: 76px;
+            padding: 8px;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            overflow: hidden;
+            border-bottom: 1px solid rgba(255,255,255,0.08);
+        }
+
+        .theme-psn { background: linear-gradient(135deg, #002868 0%, #0052b4 55%, #0099ff 100%); }
+        .theme-steam { background: linear-gradient(135deg, #0f172a 0%, #1e3a5f 55%, #38bdf8 100%); }
+        .theme-xbox { background: linear-gradient(135deg, #052e16 0%, #107c10 60%, #22c55e 100%); }
+        .theme-roblox { background: linear-gradient(135deg, #1e1b4b 0%, #4338ca 55%, #818cf8 100%); }
+
+        .card-top-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 2;
+        }
+
+        .card-flag {
+            font-size: 14px;
+            background: rgba(0, 0, 0, 0.38);
+            padding: 1px 5px;
+            border-radius: 6px;
+        }
+
+        .card-curr {
+            background: rgba(0, 0, 0, 0.52);
+            color: #fff;
+            font-size: 8.5px;
+            font-weight: 800;
+            padding: 2px 5px;
+            border-radius: 6px;
+            direction: ltr;
+        }
+
+        .card-brand-stamp {
+            font-size: 10.5px;
+            font-weight: 900;
+            color: #fff;
+            text-shadow: 0 1px 6px rgba(0,0,0,0.5);
+            z-index: 2;
+            direction: ltr;
+            text-align: left;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .card-bg-icon {
+            position: absolute;
+            left: -4px;
+            bottom: -10px;
+            font-size: 38px;
+            opacity: 0.16;
+            transform: rotate(-12deg);
+            pointer-events: none;
+        }
+
+        .card-body {
+            padding: 8px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .card-title {
+            font-size: 10.5px;
+            font-weight: 900;
+            line-height: 1.3;
+            color: #fff;
+            margin-bottom: 6px;
+            direction: ltr;
+            text-align: center;
+        }
+
+        .card-footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding-top: 6px;
+            border-top: 1px solid rgba(255,255,255,0.06);
+        }
+
+        .price-tag {
+            font-size: 9.5px;
+            font-weight: 800;
+            color: #38bdf8;
+        }
+
+        .add-mini-btn {
+            width: 22px;
+            height: 22px;
+            border-radius: 7px;
+            background: linear-gradient(135deg, #0070d1, #00439c);
+            border: none;
+            color: #fff;
+            font-size: 14px;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+
+        .floating-bar {
+            position: fixed;
+            bottom: 14px;
+            left: 14px;
+            right: 14px;
+            z-index: 35;
+            background: linear-gradient(135deg, #0070d1 0%, #00439c 100%);
+            border-radius: 16px;
+            padding: 12px 15px;
+            display: none;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 0 10px 30px rgba(0, 112, 209, 0.55);
+            border: 1px solid rgba(255,255,255,0.25);
+            cursor: pointer;
+            animation: slideUp 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        @keyframes slideUp {
+            from { transform: translateY(100px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 50;
+            background: rgba(0, 0, 0, 0.82);
+            backdrop-filter: blur(8px);
+            display: none;
+            align-items: flex-end;
+        }
+
+        .modal-overlay.open { display: flex; }
+
+        .sheet {
+            width: 100%;
+            background: #0b101d;
+            border-top: 1px solid rgba(0, 210, 255, 0.35);
+            border-radius: 28px 28px 0 0;
+            padding: 14px 18px 26px;
+            max-height: 90vh;
+            overflow-y: auto;
+            animation: sheetIn 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        @keyframes sheetIn {
+            from { transform: translateY(100%); }
+            to { transform: translateY(0); }
+        }
+
+        .sheet-handle {
+            width: 42px;
+            height: 4px;
+            background: rgba(255,255,255,0.2);
+            border-radius: 4px;
+            margin: 0 auto 14px;
+        }
+
+        .section-label {
+            display: block;
+            font-size: 12px;
+            font-weight: 800;
+            color: #38bdf8;
+            margin-top: 12px;
+            margin-bottom: 8px;
+        }
+
+        .option-group {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 7px;
+        }
+
+        .opt-btn {
+            background: var(--bg-card);
+            border: 1px solid var(--border-glass);
+            color: var(--text-muted);
+            padding: 9px 4px;
+            border-radius: 12px;
+            font-size: 11.5px;
+            font-weight: 800;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.15s;
+        }
+
+        .opt-btn.selected {
+            background: rgba(0, 112, 209, 0.25);
+            border-color: #00d2ff;
+            color: #fff;
+            box-shadow: 0 0 12px rgba(0, 210, 255, 0.2);
+        }
+
+        .info-note {
+            background: rgba(56, 189, 248, 0.08);
+            border: 1px solid rgba(56, 189, 248, 0.25);
+            border-radius: 12px;
+            padding: 9px 11px;
+            margin-top: 10px;
+            font-size: 11px;
+            color: #bae6fd;
+            line-height: 1.5;
+        }
+
+        .desc-box {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--border-glass);
+            border-radius: 12px;
+            padding: 9px 11px;
+            margin-top: 8px;
+            font-size: 11px;
+            line-height: 1.5;
+            color: #cbd5e1;
+        }
+
+        .primary-action {
+            width: 100%;
+            padding: 14px;
+            border-radius: 15px;
+            background: linear-gradient(135deg, #0070d1, #00439c);
+            border: none;
+            color: #fff;
+            font-size: 14px;
+            font-weight: 900;
+            cursor: pointer;
+            margin-top: 16px;
+            box-shadow: 0 6px 20px rgba(0, 112, 209, 0.45);
+        }
+
+        .primary-action:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .clear-btn {
+            background: rgba(255, 46, 84, 0.14);
+            border: 1px solid rgba(255, 46, 84, 0.35);
+            color: #fda4af;
+            font-size: 11px;
+            font-weight: 800;
+            padding: 4px 10px;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        .cart-item-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: var(--bg-card);
+            padding: 11px;
+            border-radius: 14px;
+            margin-bottom: 8px;
+            border: 1px solid var(--border-glass);
+        }
+
+        .qty-controls {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .qty-btn {
+            width: 26px;
+            height: 26px;
+            border-radius: 8px;
+            border: none;
+            background: rgba(255,255,255,0.08);
+            color: #fff;
+            font-weight: 900;
+            cursor: pointer;
+        }
+
+        .qty-btn.plus { background: var(--accent-blue); }
+
+        .form-input {
+            width: 100%;
+            background: #05070e;
+            border: 1px solid var(--border-glass);
+            border-radius: 13px;
+            padding: 11px 13px;
+            color: #fff;
+            font-size: 13px;
+            margin-top: 6px;
+            outline: none;
+        }
+
+        .form-input:focus { border-color: #00d2ff; }
+    </style>
+</head>
+<body>
+
+    <header class="header">
+        <div class="brand">
+            <div class="brand-logo">🎮</div>
+            <div>
+                <div class="brand-title">BOBTIX _GEM <span class="badge-vip">VIP</span></div>
+                <div class="brand-sub" id="greeting">Digital Gaming Cards ⚡</div>
+            </div>
+        </div>
+
+        <button type="button" class="cart-btn" onclick="openCartModal()" aria-label="السلة">
+            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/>
+            </svg>
+            <span class="cart-count" id="cart-count">0</span>
+        </button>
+    </header>
+
+    <div class="search-wrap">
+        <div class="search-box">
+            <svg class="search-icon" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+            </svg>
+            <input type="text" class="search-input" placeholder="Search USA, UAE, KSA, Brazil, Turkey, France, Steam..." oninput="onSearch(this.value)">
+        </div>
+    </div>
+
+    <div class="categories">
+        <button type="button" class="cat-pill active" onclick="setCategory('all', this)">All 🔥</button>
+        <button type="button" class="cat-pill" onclick="setCategory('psn', this)">PSN 🎮</button>
+        <button type="button" class="cat-pill" onclick="setCategory('steam', this)">Steam 💻</button>
+        <button type="button" class="cat-pill" onclick="setCategory('xbox', this)">Xbox 🟩</button>
+        <button type="button" class="cat-pill" onclick="setCategory('roblox', this)">Roblox 🎲</button>
+    </div>
+
+    <div id="catalog-container"></div>
+
+    <div class="floating-bar" id="floating-bar" onclick="openCartModal()">
+        <div style="display:flex; align-items:center; gap:10px;">
+            <span id="bar-qty" style="background:rgba(0,0,0,0.3); padding:3px 9px; border-radius:9px; font-weight:900; font-size:12.5px;">0</span>
+            <span style="font-weight:800; font-size:12.5px;">عرض السلة وطلب التأكيد</span>
+        </div>
+        <span id="bar-total" style="font-weight:900; font-size:12px;">حسب التأكيد</span>
+    </div>
+
+    <div class="modal-overlay" id="product-modal" onclick="closeModalOnBg(event, 'product-modal')">
+        <div class="sheet">
+            <div class="sheet-handle"></div>
+            <div id="modal-product-content"></div>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="cart-modal" onclick="closeModalOnBg(event, 'cart-modal')">
+        <div class="sheet">
+            <div class="sheet-handle"></div>
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+                <h3 style="font-size:15px; font-weight:900;">سلة الطلبات 🛒</h3>
+                <div style="display:flex; align-items:center; gap:8px;">
+                    <button type="button" class="clear-btn" onclick="clearCart()">مسح السلة</button>
+                    <button type="button" onclick="closeModal('cart-modal')" style="background:rgba(255,255,255,0.08); border:none; color:#fff; width:28px; height:28px; border-radius:50%; cursor:pointer;">✕</button>
+                </div>
+            </div>
+
+            <div id="cart-list"></div>
+
+            <div id="checkout-section" style="display:none; margin-top:12px; border-top:1px solid var(--border-glass); padding-top:12px;">
+                <label class="section-label" style="margin-top:0;">اختر البنك الذي تتوفر عليه:</label>
+                <div class="option-group" id="pay-options">
+                    <button type="button" class="opt-btn selected" onclick="selectPay('CIH', this)">🏦 CIH</button>
+                    <button type="button" class="opt-btn" onclick="selectPay('كاش بلوس', this)">💸 Cash Plus</button>
+                    <button type="button" class="opt-btn" onclick="selectPay('بنك Simple', this)">🏛️ Simple Bank</button>
+                </div>
+
+                <div class="info-note">
+                    💡 الأثمنة غير معروضة مسبقاً؛ بعد إرسال الطلب غادي نأكدو ليك التوفر والثمن النهائي بالدرهم قبل الدفع، ونصيفطو ليك RIB ديال البنك اللي اختاريتي.
+                </div>
+
+                <div style="margin-top:10px;">
+                    <label class="section-label">رقم الواتساب أو الإيميل للتأكيد والتسليم:</label>
+                    <input type="text" id="contact-input" class="form-input" placeholder="0612345678 / email@gmail.com">
+                </div>
+
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-top:14px; padding-top:10px; border-top:1px solid var(--border-glass);">
+                    <span style="font-size:12.5px; color:var(--text-muted); font-weight:700;">الثمن:</span>
+                    <span id="modal-total" style="font-size:14px; font-weight:900; color:#38bdf8;">يُؤكد من طرف البوت</span>
+                </div>
+
+                <button type="button" class="primary-action" id="submit-order-btn" onclick="submitOrder()">إرسال الطلب للتأكيد 🚀</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const WORKER_URL = "https://YOUR-WORKER.workers.dev";
+        const ADMIN_HANDLE = "El_hassan37";
+        const STORAGE_KEY = "bobtix_cart_v1";
+
+        const tg = window.Telegram?.WebApp;
+        if (tg) {
+            tg.expand();
+            tg.ready();
+            if (tg.setHeaderColor) tg.setHeaderColor('#05070e');
+            if (tg.setBackgroundColor) tg.setBackgroundColor('#05070e');
+            if (tg.initDataUnsafe?.user) {
+                document.getElementById('greeting').innerText = `مرحباً ${tg.initDataUnsafe.user.first_name} 👋`;
+            }
+        }
+
+        const STANDARD_AMOUNTS = [5, 10, 15, 20, 25, 30, 35, 40, 45, 50, 60, 70, 80, 90, 100];
+
+        function makeLabels(symbol, customAmounts = STANDARD_AMOUNTS) {
+            return customAmounts.map(amt => `${amt} ${symbol}`);
+        }
+
+        const LBL_EUR = makeLabels("€");
+        const LBL_USD = makeLabels("$");
+        const LBL_CAD = makeLabels("CAD", [10, 20, 25, 30, 50, 75, 100]);
+        const LBL_AED = makeLabels("AED", [20, 50, 100, 150, 200, 300, 500]);
+        const LBL_SAR = makeLabels("SAR", [20, 50, 100, 150, 200, 300, 500]);
+        const LBL_BRL = makeLabels("R$", [10, 20, 30, 50, 60, 100, 150, 200, 250]);
+        const LBL_MXN = makeLabels("MXN", [100, 200, 300, 500, 600, 1000]);
+        const LBL_INR = makeLabels("₹", [150, 250, 500, 1000, 2000, 3000, 4000]);
+        const LBL_JPY = makeLabels("¥", [500, 1000, 1500, 3000, 5000, 10000]);
+        const LBL_TRY = makeLabels("TL", [50, 100, 200, 250, 500, 1000]);
+
+        const sectionNames = {
+            psn: "PSN Gift Cards 🎮",
+            steam: "Steam Wallet Cards 💻",
+            xbox: "Xbox Gift Cards 🟩",
+            roblox: "Roblox Gift Cards 🎲"
+        };
+
+        const products = [
+            { id: 1, name: "PSN USA", category: "psn", flag: "🇺🇸", curr: "USD ($)", theme: "theme-psn", stamp: "PSN USA", desc: "كود شحن رسمي لحسابات PSN USA. يتم تأكيد الثمن النهائي في البوت.", variants: LBL_USD },
+            { id: 2, name: "PSN Global", category: "psn", flag: "🌍", curr: "USD ($)", theme: "theme-psn", stamp: "PSN WORLD", desc: "بطاقات شحن عالمية. يتم تأكيد الثمن النهائي في البوت.", variants: LBL_USD },
+            { id: 3, name: "PSN France", category: "psn", flag: "🇫🇷", curr: "EUR (€)", theme: "theme-psn", stamp: "PSN FR", desc: "بطاقات شحن باليورو (€) لحسابات PSN France.", variants: LBL_EUR },
+            { id: 4, name: "PSN Belgium", category: "psn", flag: "🇧🇪", curr: "EUR (€)", theme: "theme-psn", stamp: "PSN BE", desc: "بطاقات شحن باليورو (€) لحسابات PSN Belgium.", variants: LBL_EUR },
+            { id: 5, name: "PSN Italy", category: "psn", flag: "🇮🇹", curr: "EUR (€)", theme: "theme-psn", stamp: "PSN IT", desc: "بطاقات شحن باليورو (€) لحسابات PSN Italy.", variants: LBL_EUR },
+            { id: 6, name: "PSN Germany", category: "psn", flag: "🇩🇪", curr: "EUR (€)", theme: "theme-psn", stamp: "PSN DE", desc: "بطاقات شحن باليورو (€) لحسابات PSN Germany.", variants: LBL_EUR },
+            { id: 7, name: "PSN Spain", category: "psn", flag: "🇪🇸", curr: "EUR (€)", theme: "theme-psn", stamp: "PSN ES", desc: "بطاقات شحن باليورو (€) لحسابات PSN Spain.", variants: LBL_EUR },
+            { id: 8, name: "PSN Europe", category: "psn", flag: "🇪🇺", curr: "EUR (€)", theme: "theme-psn", stamp: "PSN EU", desc: "بطاقات شحن باليورو (€) للحسابات الأوروبية.", variants: LBL_EUR },
+            { id: 9, name: "PSN UAE", category: "psn", flag: "🇦🇪", curr: "AED", theme: "theme-psn", stamp: "PSN UAE", desc: "كود شحن رسمي لحسابات PSN الإمارات.", variants: LBL_AED },
+            { id: 10, name: "PSN KSA", category: "psn", flag: "🇸🇦", curr: "SAR", theme: "theme-psn", stamp: "PSN KSA", desc: "كود شحن رسمي لحسابات PSN السعودية.", variants: LBL_SAR },
+            { id: 11, name: "PSN Canada", category: "psn", flag: "🇨🇦", curr: "CAD", theme: "theme-psn", stamp: "PSN CAD", desc: "كود شحن رسمي لحسابات PSN Canada.", variants: LBL_CAD },
+            { id: 12, name: "PSN Turkey", category: "psn", flag: "🇹🇷", curr: "TRY (TL)", theme: "theme-psn", stamp: "PSN TR", desc: "بطاقات شحن الستور التركي. يتم تأكيد الثمن في البوت.", variants: LBL_TRY },
+            { id: 13, name: "PSN Brazil", category: "psn", flag: "🇧🇷", curr: "BRL (R$)", theme: "theme-psn", stamp: "PSN BR", desc: "بطاقات شحن بالريال البرازيلي لحسابات PSN Brazil.", variants: LBL_BRL },
+            { id: 14, name: "PSN Mexico", category: "psn", flag: "🇲🇽", curr: "MXN", theme: "theme-psn", stamp: "PSN MX", desc: "بطاقات شحن بالبيزو المكسيكي لحسابات PSN Mexico.", variants: LBL_MXN },
+            { id: 15, name: "PSN Japan", category: "psn", flag: "🇯🇵", curr: "JPY (¥)", theme: "theme-psn", stamp: "PSN JP", desc: "بطاقات شحن الين الياباني لحسابات PSN Japan.", variants: LBL_JPY },
+            { id: 16, name: "PSN India", category: "psn", flag: "🇮🇳", curr: "INR (₹)", theme: "theme-psn", stamp: "PSN IN", desc: "بطاقات شحن بالروبية الهندية لحسابات PSN India.", variants: LBL_INR },
+
+            { id: 17, name: "Steam USA", category: "steam", flag: "🇺🇸", curr: "USD ($)", theme: "theme-steam", stamp: "STEAM USA", desc: "كود شحن محفظة Steam بالدولار الأمريكي.", variants: LBL_USD },
+            { id: 18, name: "Steam Global", category: "steam", flag: "🌍", curr: "USD ($)", theme: "theme-steam", stamp: "STEAM WORLD", desc: "كود شحن محفظة Steam عالمي.", variants: LBL_USD },
+            { id: 19, name: "Steam Europe", category: "steam", flag: "🇪🇺", curr: "EUR (€)", theme: "theme-steam", stamp: "STEAM EU", desc: "كود شحن محفظة Steam باليورو لأوروبا.", variants: LBL_EUR },
+            { id: 20, name: "Steam France", category: "steam", flag: "🇫🇷", curr: "EUR (€)", theme: "theme-steam", stamp: "STEAM FR", desc: "كود شحن محفظة Steam للحساب الفرنسي.", variants: LBL_EUR },
+            { id: 21, name: "Steam Germany", category: "steam", flag: "🇩🇪", curr: "EUR (€)", theme: "theme-steam", stamp: "STEAM DE", desc: "كود شحن محفظة Steam للحساب الألماني.", variants: LBL_EUR },
+            { id: 22, name: "Steam UAE", category: "steam", flag: "🇦🇪", curr: "AED", theme: "theme-steam", stamp: "STEAM UAE", desc: "كود شحن محفظة Steam الإماراتي.", variants: LBL_AED },
+            { id: 23, name: "Steam KSA", category: "steam", flag: "🇸🇦", curr: "SAR", theme: "theme-steam", stamp: "STEAM KSA", desc: "كود شحن محفظة Steam السعودي.", variants: LBL_SAR },
+            { id: 24, name: "Steam Canada", category: "steam", flag: "🇨🇦", curr: "CAD", theme: "theme-steam", stamp: "STEAM CAD", desc: "كود شحن محفظة Steam الكندي.", variants: LBL_CAD },
+            { id: 25, name: "Steam Turkey", category: "steam", flag: "🇹🇷", curr: "TRY (TL)", theme: "theme-steam", stamp: "STEAM TR", desc: "كود شحن محفظة Steam التركي.", variants: LBL_TRY },
+            { id: 26, name: "Steam Brazil", category: "steam", flag: "🇧🇷", curr: "BRL (R$)", theme: "theme-steam", stamp: "STEAM BR", desc: "كود شحن محفظة Steam بالريال البرازيلي.", variants: LBL_BRL },
+            { id: 27, name: "Steam India", category: "steam", flag: "🇮🇳", curr: "INR (₹)", theme: "theme-steam", stamp: "STEAM IN", desc: "كود شحن محفظة Steam بالروبية الهندية.", variants: LBL_INR },
+
+            { id: 28, name: "Xbox USA", category: "xbox", flag: "🇺🇸", curr: "USD ($)", theme: "theme-xbox", stamp: "XBOX USA", desc: "بطاقات شحن رصيد Xbox للحساب الأمريكي.", variants: LBL_USD },
+            { id: 29, name: "Xbox Europe", category: "xbox", flag: "🇪🇺", curr: "EUR (€)", theme: "theme-xbox", stamp: "XBOX EU", desc: "بطاقات شحن رصيد Xbox باليورو لأوروبا.", variants: LBL_EUR },
+            { id: 30, name: "Xbox UAE", category: "xbox", flag: "🇦🇪", curr: "AED", theme: "theme-xbox", stamp: "XBOX UAE", desc: "بطاقات شحن رصيد Xbox للحساب الإماراتي.", variants: LBL_AED },
+            { id: 31, name: "Xbox KSA", category: "xbox", flag: "🇸🇦", curr: "SAR", theme: "theme-xbox", stamp: "XBOX KSA", desc: "بطاقات شحن رصيد Xbox للحساب السعودي.", variants: LBL_SAR },
+            { id: 32, name: "Xbox Turkey", category: "xbox", flag: "🇹🇷", curr: "TRY (TL)", theme: "theme-xbox", stamp: "XBOX TR", desc: "بطاقات شحن رصيد Xbox التركي.", variants: LBL_TRY },
+            { id: 33, name: "Xbox Brazil", category: "xbox", flag: "🇧🇷", curr: "BRL (R$)", theme: "theme-xbox", stamp: "XBOX BR", desc: "بطاقات شحن رصيد Xbox بالريال البرازيلي.", variants: LBL_BRL },
+            { id: 34, name: "Xbox Mexico", category: "xbox", flag: "🇲🇽", curr: "MXN", theme: "theme-xbox", stamp: "XBOX MX", desc: "بطاقات شحن رصيد Xbox بالبيزو المكسيكي.", variants: LBL_MXN },
+            { id: 35, name: "Xbox India", category: "xbox", flag: "🇮🇳", curr: "INR (₹)", theme: "theme-xbox", stamp: "XBOX IN", desc: "بطاقات شحن رصيد Xbox بالروبية الهندية.", variants: LBL_INR },
+
+            { id: 36, name: "Roblox Global", category: "roblox", flag: "🌍", curr: "USD ($)", theme: "theme-roblox", stamp: "ROBLOX ($)", desc: "بطاقات شحن Roblox عالمية.", variants: LBL_USD },
+            { id: 37, name: "Roblox USA", category: "roblox", flag: "🇺🇸", curr: "USD ($)", theme: "theme-roblox", stamp: "ROBLOX US", desc: "بطاقات شحن Roblox للحسابات الأمريكية.", variants: LBL_USD },
+            { id: 38, name: "Roblox Europe", category: "roblox", flag: "🇪🇺", curr: "EUR (€)", theme: "theme-roblox", stamp: "ROBLOX EU", desc: "بطاقات شحن Roblox باليورو لأوروبا.", variants: LBL_EUR }
+        ];
+
+        let cart = [];
+        let activeCat = 'all';
+        let searchTerm = '';
+        let paymentMethod = 'CIH';
+        let selectedProduct = null;
+        let selectedVariantIdx = 0;
+
+        function haptic() {
+            if (tg?.HapticFeedback) tg.HapticFeedback.impactOccurred('light');
+        }
+
+        function saveCart() {
+            try { localStorage.setItem(STORAGE_KEY, JSON.stringify(cart)); } catch (_) {}
+        }
+
+        function loadCart() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (raw) cart = JSON.parse(raw);
+            } catch (_) {}
+        }
+
+        function clearCart() {
+            haptic();
+            cart = [];
+            saveCart();
+            updateCartUI();
+        }
+
+        function notify(msg) {
+            if (tg?.showAlert) tg.showAlert(msg);
+            else alert(msg);
+        }
+
+        function renderProducts() {
+            const container = document.getElementById('catalog-container');
+            container.innerHTML = '';
+
+            const catsToRender = activeCat === 'all' ? ['psn', 'steam', 'xbox', 'roblox'] : [activeCat];
+            let totalFound = 0;
+
+            catsToRender.forEach(catKey => {
+                const items = products.filter(p => {
+                    const matchCat = p.category === catKey;
+                    const matchSearch = p.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
+                                        p.curr.toLowerCase().includes(searchTerm.toLowerCase());
+                    return matchCat && matchSearch;
+                });
+
+                if (items.length === 0) return;
+                totalFound += items.length;
+
+                const section = document.createElement('section');
+                section.className = 'category-section';
+                section.innerHTML = `
+                    <div class="section-header">
+                        <h2 class="section-title" style="direction:ltr;">${sectionNames[catKey]}</h2>
+                        <span class="section-count">${items.length} دول</span>
+                    </div>
+                    <div class="grid-3">
+                        ${items.map(p => `
+                            <div class="card" onclick="openProductModal(${p.id})">
+                                <div class="gift-card-art ${p.theme}">
+                                    <div class="card-top-row">
+                                        <span class="card-flag">${p.flag}</span>
+                                        <span class="card-curr">${p.curr}</span>
+                                    </div>
+                                    <div class="card-brand-stamp">${p.stamp}</div>
+                                    <div class="card-bg-icon">${p.flag}</div>
+                                </div>
+                                <div class="card-body">
+                                    <div class="card-title">${p.name}</div>
+                                    <div class="card-footer">
+                                        <div class="price-tag">حسب التأكيد</div>
+                                        <button type="button" class="add-mini-btn">+</button>
+                                    </div>
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                `;
+                container.appendChild(section);
+            });
+
+            if (totalFound === 0) {
+                container.innerHTML = `<div style="text-align:center; padding:40px 0; color:var(--text-muted); font-size:13px;">No cards found 😕</div>`;
+            }
+        }
+
+        function setCategory(cat, el) {
+            activeCat = cat;
+            document.querySelectorAll('.cat-pill').forEach(btn => btn.classList.remove('active'));
+            el.classList.add('active');
+            haptic();
+            renderProducts();
+        }
+
+        function onSearch(val) {
+            searchTerm = val.trim();
+            renderProducts();
+        }
+
+        function openProductModal(id) {
+            haptic();
+            selectedProduct = products.find(p => p.id === id);
+            selectedVariantIdx = 0;
+            renderProductModalContent();
+            document.getElementById('product-modal').classList.add('open');
+        }
+
+        function renderProductModalContent() {
+            const p = selectedProduct;
+            const currentLabel = p.variants[selectedVariantIdx];
+            const box = document.getElementById('modal-product-content');
+
+            box.innerHTML = `
+                <div class="gift-card-art ${p.theme}" style="border-radius:16px; height:105px; margin-bottom:10px; padding:12px;">
+                    <div class="card-top-row">
+                        <span class="card-flag" style="font-size:18px;">${p.flag}</span>
+                        <span class="card-curr" style="font-size:10px; padding:3px 8px;">${p.curr}</span>
+                    </div>
+                    <div class="card-brand-stamp" style="font-size:18px;">${p.stamp} • ${currentLabel}</div>
+                    <div class="card-bg-icon" style="font-size:60px;">${p.flag}</div>
+                </div>
+
+                <h3 style="font-size:16px; font-weight:900; direction:ltr; text-align:right;">${p.name}</h3>
+                <div class="desc-box">${p.desc}</div>
+
+                <label class="section-label">اختر الفئة / القيمة المطلوبة:</label>
+                <div class="option-group" style="direction:ltr;">
+                    ${p.variants.map((label, idx) => `
+                        <button type="button" class="opt-btn ${idx === selectedVariantIdx ? 'selected' : ''}" onclick="pickVariant(${idx})">
+                            <div>${label}</div>
+                            <div style="color:#38bdf8; margin-top:2px; direction:rtl; font-size:10px;">يُؤكد بالبوت</div>
+                        </button>
+                    `).join('')}
+                </div>
+
+                <button type="button" class="primary-action" onclick="addSelectedToCart()">
+                    إضافة للطلب — ${currentLabel} 🛒
+                </button>
+            `;
+        }
+
+        function pickVariant(idx) {
+            haptic();
+            selectedVariantIdx = idx;
+            renderProductModalContent();
+        }
+
+        function addSelectedToCart() {
+            haptic();
+            const label = selectedProduct.variants[selectedVariantIdx];
+            const key = `${selectedProduct.id}-${label}`;
+            const existing = cart.find(item => item.key === key);
+
+            if (existing) {
+                existing.qty += 1;
+            } else {
+                cart.push({
+                    key: key,
+                    name: `${selectedProduct.name} (${label})`,
+                    qty: 1
+                });
+            }
+
+            saveCart();
+            closeModal('product-modal');
+            updateCartUI();
+        }
+
+        function changeQtyByIndex(index, delta) {
+            haptic();
+            const item = cart[index];
+            if (!item) return;
+            item.qty += delta;
+            if (item.qty <= 0) cart.splice(index, 1);
+            saveCart();
+            updateCartUI();
+        }
+
+        function updateCartUI() {
+            const totalQty = cart.reduce((s, i) => s + i.qty, 0);
+
+            const countEl = document.getElementById('cart-count');
+            const barEl = document.getElementById('floating-bar');
+
+            if (totalQty > 0) {
+                countEl.style.display = 'flex';
+                countEl.innerText = totalQty;
+                barEl.style.display = 'flex';
+                document.getElementById('bar-qty').innerText = totalQty;
+            } else {
+                countEl.style.display = 'none';
+                barEl.style.display = 'none';
+            }
+
+            const listEl = document.getElementById('cart-list');
+            const checkoutSec = document.getElementById('checkout-section');
+
+            if (cart.length === 0) {
+                listEl.innerHTML = `<div style="text-align:center; padding:30px 0; color:var(--text-muted); font-size:13px;">السلة فارغة حالياً 🎮</div>`;
+                checkoutSec.style.display = 'none';
+            } else {
+                checkoutSec.style.display = 'block';
+                listEl.innerHTML = cart.map((item, idx) => `
+                    <div class="cart-item-row">
+                        <div style="padding-left:8px;">
+                            <div style="font-size:12px; font-weight:800; direction:ltr; text-align:right;">${item.name}</div>
+                            <div style="font-size:10.5px; color:#38bdf8; font-weight:800; margin-top:2px;">الثمن يُؤكد عند الطلب</div>
+                        </div>
+                        <div class="qty-controls">
+                            <button type="button" class="qty-btn" onclick="changeQtyByIndex(${idx}, -1)">-</button>
+                            <span style="font-size:13px; font-weight:900; min-width:16px; text-align:center;">${item.qty}</span>
+                            <button type="button" class="qty-btn plus" onclick="changeQtyByIndex(${idx}, 1)">+</button>
+                        </div>
+                    </div>
+                `).join('');
+            }
+        }
+
+        function openCartModal() {
+            haptic();
+            updateCartUI();
+            document.getElementById('cart-modal').classList.add('open');
+        }
+
+        function closeModal(id) {
+            document.getElementById(id).classList.remove('open');
+        }
+
+        function closeModalOnBg(e, id) {
+            if (e.target.id === id) closeModal(id);
+        }
+
+        function selectPay(method, el) {
+            haptic();
+            paymentMethod = method;
+            document.querySelectorAll('#pay-options .opt-btn').forEach(b => b.classList.remove('selected'));
+            el.classList.add('selected');
+        }
+
+        function buildOrderMessage(contact) {
+            const lines = cart.map(i => `• ${i.name} × ${i.qty}`).join('\n');
+            return `طلب جديد - BOBTIX _GEM\n${lines}\nالبنك: ${paymentMethod}\nالتواصل: ${contact}`;
+        }
+
+        async function submitOrder() {
+            const contact = document.getElementById('contact-input').value.trim();
+            if (!contact) {
+                document.getElementById('contact-input').focus();
+                notify("المرجو إدخال رقم الواتساب أو الإيميل باش نأكدو ليك الثمن!");
+                return;
+            }
+            if (!cart.length) {
+                notify("السلة فارغة!");
+                return;
+            }
+
+            const btn = document.getElementById('submit-order-btn');
+            if (btn) {
+                btn.disabled = true;
+                btn.innerText = "جاري الإرسال...";
+            }
+
+            const payload = {
+                pricing_mode: "on_confirmation",
+                contact: contact,
+                payment: paymentMethod,
+                items: cart.map(i => ({ name: i.name, qty: i.qty })),
+                currency: "MAD",
+                user: tg?.initDataUnsafe?.user ? {
+                    id: tg.initDataUnsafe.user.id,
+                    username: tg.initDataUnsafe.user.username || null,
+                    first_name: tg.initDataUnsafe.user.first_name || null
+                } : null
+            };
+
+            if (WORKER_URL.includes("YOUR-WORKER")) {
+                const msg = encodeURIComponent(buildOrderMessage(contact));
+                if (btn) {
+                    btn.disabled = false;
+                    btn.innerText = "إرسال الطلب للتأكيد 🚀";
+                }
+                notify("WORKER_URL مازال غير مضبوط؛ غادي نفتح ليك شات التأكيد مباشرة.");
+                if (tg?.openTelegramLink) tg.openTelegramLink(`https://t.me/${ADMIN_HANDLE}?text=${msg}`);
+                else window.open(`https://t.me/${ADMIN_HANDLE}?text=${msg}`, "_blank");
+                return;
+            }
+
+            try {
+                const res = await fetch(`${WORKER_URL}/order`, {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify(payload)
+                });
+                const data = await res.json();
+                if (!data.ok) throw new Error("Failed");
+
+                cart = [];
+                saveCart();
+                updateCartUI();
+                closeModal('cart-modal');
+                notify(`✅ تم إرسال طلبك بنجاح! رقم الطلب: ${data.orderId}`);
+            } catch (err) {
+                notify("❌ وقع خطأ أثناء إرسال الطلب. تأكد من رابط WORKER_URL وعاود جرب.");
+            } finally {
+                if (btn) {
+                    btn.disabled = false;
+                    btn.innerText = "إرسال الطلب للتأكيد 🚀";
+                }
+            }
+        }
+
+        loadCart();
+        renderProducts();
+        updateCartUI();
+    </script>
+</body>
+</html>
